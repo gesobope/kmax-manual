@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動画編集マニュアル｜ヘビーワーカーズ東京</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap');
+
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent2: #f5a623;
+    --accent3: #4ecdc4;
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #666;
+    --border: #e8e8e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(233,69,96,0.2);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(78,205,196,0.15);
+  }
+  .header-label {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 8px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    transition: all 0.2s;
+  }
+  nav a:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .chapter-num {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: white;
+    background: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .chapter-num.green { background: var(--accent3); }
+  .chapter-num.orange { background: var(--accent2); }
+  section h2 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .card h3 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 .icon {
+    font-size: 20px;
+  }
+
+  /* ===== PURPOSE BOX ===== */
+  .purpose-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .purpose-box h3 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent3);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .purpose-box p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+  }
+
+  /* ===== INFO TABLE ===== */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .info-table tr { border-bottom: 1px solid var(--border); }
+  .info-table tr:last-child { border-bottom: none; }
+  .info-table th {
+    text-align: left;
+    padding: 12px 16px 12px 0;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+    vertical-align: top;
+    width: 110px;
+  }
+  .info-table td {
+    padding: 12px 0;
+    vertical-align: top;
+  }
+  .info-table a {
+    color: var(--accent);
+    word-break: break-all;
+    font-size: 13px;
+  }
+
+  /* ===== STEPS ===== */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: white;
+    background: var(--accent);
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps.green li::before { background: var(--accent3); }
+  .steps.orange li::before { background: var(--accent2); color: var(--primary); }
+  .step-content strong {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .step-content p, .step-content span {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ===== POINT BOX ===== */
+  .point-box {
+    border-left: 4px solid var(--accent);
+    background: #fff5f6;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .point-box.green {
+    border-color: var(--accent3);
+    background: #f0fffe;
+  }
+  .point-box.orange {
+    border-color: var(--accent2);
+    background: #fffbf0;
+  }
+  .point-box strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+  }
+  .point-box.green strong { color: var(--accent3); }
+  .point-box.orange strong { color: #d4861e; }
+
+  /* ===== WARNING ===== */
+  .warning {
+    background: #fff3cd;
+    border: 1.5px solid #ffc107;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 16px 0;
+  }
+  .warning .warn-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ===== TAG ===== */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .tag.red { background: #ffe0e6; color: var(--accent); }
+  .tag.blue { background: #e0f0ff; color: #2563eb; }
+  .tag.green { background: #d4f7f5; color: #0e7a74; }
+
+  /* ===== TWO COL ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ===== CHECKLIST ===== */
+  .checklist {
+    list-style: none;
+  }
+  .checklist li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '□';
+    font-size: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ===== FLOW ===== */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-item {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .flow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .flow-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .flow-line-bar {
+    width: 2px;
+    background: var(--border);
+    flex: 1;
+    margin: 4px 0;
+    min-height: 16px;
+  }
+  .flow-content {
+    padding-bottom: 20px;
+    flex: 1;
+  }
+  .flow-content strong {
+    font-weight: 700;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .flow-content p {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--primary);
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">社内マニュアル</div>
+  <h1>動画編集マニュアル</h1>
+  <p>TikTok切り抜き・Indonesia Instagram担当者向け</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#overview">はじめに</a></li>
+    <li><a href="#tiktok">TikTok切り抜き</a></li>
+    <li><a href="#instagram">Indonesia Instagram</a></li>
+    <li><a href="#tools">使用ツール</a></li>
+    <li><a href="#checklist">チェックリスト</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview">
+    <div class="section-header">
+      <span class="chapter-num">はじめに</span>
+      <h2>このマニュアルについて</h2>
+    </div>
+
+    <div class="purpose-box">
+      <h3>🎯 このマニュアルの目的</h3>
+      <p>動画編集業務を正確に・安心して進めるための手引きです。<br>わからないことがあれば、まずこのマニュアルを確認してください。<br>それでも不明な場合は、担当者（竹本）に遠慮なく確認してください。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">📋</span>担当する業務は2つ</h3>
+      <div class="two-col">
+        <div>
+          <span class="tag red">業務①</span>
+          <strong style="font-size:15px;margin-top:6px;display:block;">TikTok 切り抜き動画</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px;">YouTubeの動画をTikTok用に切り抜いて編集する</p>
+        </div>
+        <div>
+          <span class="tag green">業務②</span>
+          <strong style="font-size:15px;margin-top:6px;display:block;">Indonesia Instagram</strong>
+          <p style="font-size:13px;color:var(--text-light);margin-top:4px;">インドネシア人スタッフ向けに動画・画像を投稿する</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIKTOK ===== -->
+  <section id="tiktok">
+    <div class="section-header">
+      <span class="chapter-num">業務①</span>
+      <h2>TikTok 切り抜き動画の作成</h2>
+    </div>
+
+    <div class="purpose-box">
+      <h3>🎯 この業務の目的</h3>
+      <p>YouTubeチャンネル「ヘビーワーカーズ東京」の動画をTikTokに切り抜き投稿することで、会社の認知度を上げて、営業・採用活動を有利に進めることが目的です。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">🔗</span>関係するアカウント・ファイル</h3>
+      <table class="info-table">
+        <tr>
+          <th>TikTok</th>
+          <td><a href="https://www.tiktok.com/@heavyworkerstokyo" target="_blank">@heavyworkerstokyo</a></td>
+        </tr>
+        <tr>
+          <th>YouTube</th>
+          <td><a href="https://youtube.com/@heavyworkerstokyo7097" target="_blank">ヘビーワーカーズ東京</a></td>
+        </tr>
+        <tr>
+          <th>動画管理表</th>
+          <td><code style="font-size:12px;background:#f3f3f3;padding:3px 6px;border-radius:4px;">\\KMAX-SV\exceldata\調達事業部\竹本</code></td>
+        </tr>
+        <tr>
+          <th>投稿頻度</th>
+          <td>毎日1本（12時ごろ）</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">✂️</span>編集の流れ（ステップ順）</h3>
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <strong>元動画（YouTube）を確認する</strong>
+            <span>動画管理表を開き、まだ切り抜いていない動画を確認します。<br>どの動画を使うか担当者に確認してから作業を始めましょう。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>横動画を縦動画（9:16）に変換する</strong>
+            <span>TikTokはスマホの縦画面用の動画です。<br>YouTubeの横動画（16:9）を縦（9:16）に変更します。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>良い場面を選んで「編集点」を作る</strong>
+            <span>視聴者が最後まで見てくれるよう、テンポよく場面を切り替えます。<br>「見ていて飽きない」ことを意識しましょう。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>テキスト（文字）を入れる</strong>
+            <span>サンプルプロジェクト内のクリップを流用するのが一番早いです。<br>フォントや文字色のルールを下記で確認してください。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>タイトルを考える</strong>
+            <span>視聴維持率を上げるタイトルを付けます。「正解はない」ので感覚でOKです。<br>「続きが気になる」「共感できる」言葉を意識しましょう。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>書き出し・動画管理表に記録する</strong>
+            <span>編集が完了したら動画を書き出し、管理表に記録します。</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">🔤</span>テキスト（文字）のルール</h3>
+      <div class="point-box">
+        <strong>✅ やること</strong>
+        サンプルプロジェクトの中にあるクリップのテキストを流用する（最初から作り直さなくてOK）
+      </div>
+      <div class="point-box">
+        <strong>❌ やらないこと</strong>
+        ・特殊フォント（読みにくいものは避ける）<br>
+        ・背景と同じ色の文字（例：白背景に薄い文字）<br>
+        ※意図がある場合は担当者に相談してください
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">💡</span>タイトルのヒント</h3>
+      <p style="font-size:13px;color:var(--text-light);margin-bottom:12px;">正解はありません。以下のような言葉を意識すると視聴者が最後まで見やすくなります。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="tag blue">続きが気になる言葉</span>
+        <span class="tag blue">共感できる言葉</span>
+        <span class="tag blue">驚きのある言葉</span>
+        <span class="tag blue">数字を使う</span>
+        <span class="tag blue">質問形にする</span>
+      </div>
+      <div class="point-box orange" style="margin-top:14px;">
+        <strong>💬 担当者メモ</strong>
+        タイトルに迷ったら、まずは案を出してみて担当者（竹本）に見せてください。一緒に考えます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTAGRAM ===== -->
+  <section id="instagram">
+    <div class="section-header">
+      <span class="chapter-num green">業務②</span>
+      <h2>Indonesia Instagram の投稿作成</h2>
+    </div>
+
+    <div class="purpose-box">
+      <h3>🎯 この業務の目的</h3>
+      <p>当社では特定技能として働くインドネシア人が約100名います。<br>日本で頑張っている姿を、インドネシアにいるご家族や友人に届けることが目的です。<br>インドネシア人スタッフの福利厚生の一環です。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">📋</span>投稿の基本ルール</h3>
+      <table class="info-table">
+        <tr>
+          <th>投稿頻度</th>
+          <td>週1回を目標</td>
+        </tr>
+        <tr>
+          <th>コンテンツ</th>
+          <td>動画と画像の両方。<strong>できるだけ動画を優先</strong>して使用する</td>
+        </tr>
+        <tr>
+          <th>字幕</th>
+          <td>日本語とインドネシア語を両方入れる</td>
+        </tr>
+        <tr>
+          <th>翻訳方法</th>
+          <td>日本語を文字に起こし → Google翻訳 または DeepL翻訳にかける</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">🌐</span>翻訳の手順</h3>
+      <ol class="steps green">
+        <li>
+          <div class="step-content">
+            <strong>日本語のセリフ・テキストを文字に起こす</strong>
+            <span>動画の音声や説明文を日本語でテキストにします。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>翻訳ツールにかける</strong>
+            <span>Google翻訳 または DeepL翻訳でインドネシア語に翻訳します。<br>どちらを使っても大丈夫です。</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>翻訳後のテキストを動画・画像に入れる</strong>
+            <span>日本語とインドネシア語を両方表示します。</span>
+          </div>
+        </li>
+      </ol>
+      <div class="point-box green">
+        <strong>📌 アンジャル先生について</strong>
+        社内にインドネシア語がわかるアンジャル先生がいます。細かい確認はしていませんが、気になる翻訳がある場合は相談してみましょう。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">🎥</span>素材について</h3>
+      <ul style="list-style:none;font-size:14px;">
+        <li style="padding:10px 0;border-bottom:1px solid var(--border);">📂 素材は担当者（竹本）から共有されます</li>
+        <li style="padding:10px 0;border-bottom:1px solid var(--border);">🎬 動画素材がある場合は、画像より動画を優先して使う</li>
+        <li style="padding:10px 0;">❓ 素材が足りない・わからない場合は担当者に確認する</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section id="tools">
+    <div class="section-header">
+      <span class="chapter-num orange">共通</span>
+      <h2>使用するツール・ファイル</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3><span class="icon">🎬</span>動画編集ソフト</h3>
+        <p style="font-size:14px;">担当者（竹本）が指定したソフトを使用します。<br>わからない場合は確認してください。</p>
+      </div>
+      <div class="card">
+        <h3><span class="icon">📊</span>動画管理表</h3>
+        <p style="font-size:13px;color:var(--text-light);">ネットワーク共有フォルダ：</p>
+        <code style="font-size:11px;background:#f3f3f3;padding:6px 10px;border-radius:6px;display:block;margin-top:6px;word-break:break-all;">\\KMAX-SV\exceldata\調達事業部\竹本</code>
+      </div>
+      <div class="card">
+        <h3><span class="icon">🌏</span>翻訳ツール</h3>
+        <p style="font-size:14px;">・<a href="https://translate.google.co.jp" target="_blank" style="color:var(--accent);">Google翻訳</a><br>・<a href="https://www.deepl.com/ja/translator" target="_blank" style="color:var(--accent);">DeepL翻訳</a></p>
+      </div>
+      <div class="card">
+        <h3><span class="icon">📁</span>サンプルプロジェクト</h3>
+        <p style="font-size:14px;">TikTokのテキストはサンプルプロジェクト内のクリップを流用します。場所は担当者に確認してください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHECKLIST ===== -->
+  <section id="checklist">
+    <div class="section-header">
+      <span class="chapter-num">確認</span>
+      <h2>提出前チェックリスト</h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">✅</span>TikTok 切り抜き動画</h3>
+      <ul class="checklist">
+        <li>縦動画（9:16）になっているか</li>
+        <li>文字が読みやすいか（背景と同系色になっていないか）</li>
+        <li>特殊フォントを意図なく使っていないか</li>
+        <li>タイトルを付けたか</li>
+        <li>動画管理表に記録したか</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">✅</span>Indonesia Instagram</h3>
+      <ul class="checklist">
+        <li>日本語とインドネシア語の字幕を両方入れたか</li>
+        <li>翻訳に大きなミスがないか（DeepL または Google翻訳で確認）</li>
+        <li>動画素材がある場合は動画を使っているか</li>
+        <li>担当者に提出・確認をとったか</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <span class="warn-icon">⚠️</span>
+      <div>
+        <strong style="font-weight:700;display:block;margin-bottom:4px;">わからないことは遠慮なく確認してください</strong>
+        <span style="font-size:13px;">このマニュアルに書いていないことや、判断に迷うことがあれば、担当者（竹本）に必ず確認してください。自己判断で進めなくても大丈夫です。</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  動画編集マニュアル｜社内資料　©ヘビーワーカーズ東京
+</footer>
+
+</body>
+</html>
